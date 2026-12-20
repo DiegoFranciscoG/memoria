@@ -1,0 +1,292 @@
+{
+  "descripcion": "Conjunto sintético y ficticio para medir la recuperación. 'Ana' no es una persona real. Cada consulta tiene un único recuerdo correcto.",
+  "recuerdos": [
+    {
+      "id": "m01",
+      "tipo": "semantica",
+      "contenido": "Ana vive en Loja y trabaja como profesora de matemáticas en un colegio fiscal."
+    },
+    {
+      "id": "m02",
+      "tipo": "procedimental",
+      "contenido": "Prefiere que las respuestas sean cortas y con ejemplos en Python."
+    },
+    {
+      "id": "m03",
+      "tipo": "episodica",
+      "contenido": "El martes pidió ayuda para preparar un examen de estadística para segundo de bachillerato."
+    },
+    {
+      "id": "m04",
+      "tipo": "semantica",
+      "contenido": "Es vegetariana desde hace cinco años."
+    },
+    {
+      "id": "m05",
+      "tipo": "procedimental",
+      "contenido": "Quiere que los correos a los padres de familia vayan en tono formal y con el saludo «Estimados representantes»."
+    },
+    {
+      "id": "m06",
+      "tipo": "episodica",
+      "contenido": "Terminó el curso de Docker y quiere practicar desplegando una API con FastAPI."
+    },
+    {
+      "id": "m07",
+      "tipo": "semantica",
+      "contenido": "Su lenguaje de programación favorito es Python; también usa un poco de JavaScript."
+    },
+    {
+      "id": "m08",
+      "tipo": "semantica",
+      "contenido": "Tiene una perra llamada Canela que necesita paseos en la mañana."
+    },
+    {
+      "id": "m09",
+      "tipo": "episodica",
+      "contenido": "Pidió ideas para la feria de ciencias: un sensor de humedad con Arduino."
+    },
+    {
+      "id": "m10",
+      "tipo": "procedimental",
+      "contenido": "No le gusta recibir notificaciones después de las 21:00."
+    },
+    {
+      "id": "m11",
+      "tipo": "semantica",
+      "contenido": "Está ahorrando para una laptop nueva con 32 GB de RAM."
+    },
+    {
+      "id": "m12",
+      "tipo": "episodica",
+      "contenido": "Se quejó de que la planificación curricular del ministerio le toma muchas horas."
+    },
+    {
+      "id": "m13",
+      "tipo": "semantica",
+      "contenido": "Juega vóley los sábados con sus compañeros del colegio."
+    },
+    {
+      "id": "m14",
+      "tipo": "procedimental",
+      "contenido": "Las hojas de cálculo deben usar coma decimal y fechas en formato día/mes/año."
+    },
+    {
+      "id": "m15",
+      "tipo": "episodica",
+      "contenido": "Preparó una rúbrica para evaluar exposiciones orales de sus estudiantes."
+    },
+    {
+      "id": "m16",
+      "tipo": "semantica",
+      "contenido": "Su cumpleaños es en marzo y le gusta celebrarlo con un almuerzo familiar."
+    },
+    {
+      "id": "m17",
+      "tipo": "episodica",
+      "contenido": "Encontró un error en su script de calificaciones: dividía para cero cuando un curso no tenía notas."
+    },
+    {
+      "id": "m18",
+      "tipo": "procedimental",
+      "contenido": "Quiere que el código siempre tenga pruebas con pytest antes de usarlo en clase."
+    },
+    {
+      "id": "m19",
+      "tipo": "semantica",
+      "contenido": "Viaja a Cuenca una vez al mes para visitar a su hermana."
+    },
+    {
+      "id": "m20",
+      "tipo": "episodica",
+      "contenido": "Pidió una lista de películas sobre matemáticos para ver con sus alumnos."
+    },
+    {
+      "id": "m21",
+      "tipo": "semantica",
+      "contenido": "Estudia una maestría en educación a distancia los fines de semana."
+    },
+    {
+      "id": "m22",
+      "tipo": "episodica",
+      "contenido": "Organizó una reunión con los representantes para hablar del rendimiento del primer quimestre."
+    },
+    {
+      "id": "m23",
+      "tipo": "procedimental",
+      "contenido": "Prefiere gráficos de barras antes que gráficos de pastel en sus informes."
+    },
+    {
+      "id": "m24",
+      "tipo": "semantica",
+      "contenido": "Usa Linux Mint en su computadora personal."
+    },
+    {
+      "id": "m25",
+      "tipo": "episodica",
+      "contenido": "Quiere automatizar el envío de recordatorios de tareas por WhatsApp a sus estudiantes."
+    },
+    {
+      "id": "m26",
+      "tipo": "semantica",
+      "contenido": "Toma café sin azúcar y evita las bebidas energéticas."
+    },
+    {
+      "id": "m27",
+      "tipo": "episodica",
+      "contenido": "Le recomendaron leer «Cómo plantear y resolver problemas» de George Pólya."
+    },
+    {
+      "id": "m28",
+      "tipo": "procedimental",
+      "contenido": "Cuando le expliques conceptos, usa analogías con el fútbol porque a sus alumnos les encanta."
+    },
+    {
+      "id": "m29",
+      "tipo": "semantica",
+      "contenido": "Su colegio tiene un laboratorio de computación con 20 máquinas viejas."
+    },
+    {
+      "id": "m30",
+      "tipo": "episodica",
+      "contenido": "Pidió ayuda para corregir la ortografía de un oficio dirigido al rector."
+    }
+  ],
+  "consultas": [
+    {
+      "categoria": "exacta",
+      "consulta": "¿Dónde vive Ana?",
+      "correcto": "m01"
+    },
+    {
+      "categoria": "exacta",
+      "consulta": "nombre de la perra",
+      "correcto": "m08"
+    },
+    {
+      "categoria": "exacta",
+      "consulta": "rúbrica para exposiciones",
+      "correcto": "m15"
+    },
+    {
+      "categoria": "exacta",
+      "consulta": "laboratorio de computación",
+      "correcto": "m29"
+    },
+    {
+      "categoria": "exacta",
+      "consulta": "maestría en educación",
+      "correcto": "m21"
+    },
+    {
+      "categoria": "exacta",
+      "consulta": "sistema operativo Linux",
+      "correcto": "m24"
+    },
+    {
+      "categoria": "morfologia",
+      "consulta": "contestar corto",
+      "correcto": "m02"
+    },
+    {
+      "categoria": "morfologia",
+      "consulta": "ahorros para comprar computador",
+      "correcto": "m11"
+    },
+    {
+      "categoria": "morfologia",
+      "consulta": "notificar tarde en la noche",
+      "correcto": "m10"
+    },
+    {
+      "categoria": "morfologia",
+      "consulta": "paseo matutino",
+      "correcto": "m08"
+    },
+    {
+      "categoria": "morfologia",
+      "consulta": "planificaciones curriculares",
+      "correcto": "m12"
+    },
+    {
+      "categoria": "morfologia",
+      "consulta": "graficas de barra",
+      "correcto": "m23"
+    },
+    {
+      "categoria": "error_tipeo",
+      "consulta": "profesra de matemátcas",
+      "correcto": "m01"
+    },
+    {
+      "categoria": "error_tipeo",
+      "consulta": "evaluacion de estadistca",
+      "correcto": "m03"
+    },
+    {
+      "categoria": "error_tipeo",
+      "consulta": "proyecto con arduno",
+      "correcto": "m09"
+    },
+    {
+      "categoria": "error_tipeo",
+      "consulta": "vegetarana",
+      "correcto": "m04"
+    },
+    {
+      "categoria": "error_tipeo",
+      "consulta": "peliculs de matematicos",
+      "correcto": "m20"
+    },
+    {
+      "categoria": "error_tipeo",
+      "consulta": "mensajes automaticos por whatsap",
+      "correcto": "m25"
+    },
+    {
+      "categoria": "parafrasis",
+      "consulta": "¿qué mascota tiene?",
+      "correcto": "m08"
+    },
+    {
+      "categoria": "parafrasis",
+      "consulta": "¿qué comida evita?",
+      "correcto": "m04"
+    },
+    {
+      "categoria": "parafrasis",
+      "consulta": "¿a qué se dedica?",
+      "correcto": "m01"
+    },
+    {
+      "categoria": "parafrasis",
+      "consulta": "formato de números en Excel",
+      "correcto": "m14"
+    },
+    {
+      "categoria": "parafrasis",
+      "consulta": "deporte del fin de semana",
+      "correcto": "m13"
+    },
+    {
+      "categoria": "parafrasis",
+      "consulta": "bebida favorita",
+      "correcto": "m26"
+    },
+    {
+      "categoria": "parafrasis",
+      "consulta": "libro recomendado",
+      "correcto": "m27"
+    },
+    {
+      "categoria": "parafrasis",
+      "consulta": "familia en otra ciudad",
+      "correcto": "m19"
+    },
+    {
+      "categoria": "parafrasis",
+      "consulta": "carta formal al director",
+      "correcto": "m30"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# docker compose up --build
+#   demo: corre la demo del agente y la evaluación, y termina.
+#   mcp:  servidor MCP por stdio, esperando a un cliente (docker compose run --rm -i mcp).
+services:
+  demo:
+    build: .
+    image: memoria:0.1.0
+    entrypoint: ["sh", "-c", "python /app/examples/demo_agente.py && memoria evaluar --conjunto /app/eval/conjunto.json"]
+    environment:
+      MEMORIA_DB: /tmp/demo.db
+    restart: "no"
+
+  mcp:
+    image: memoria:0.1.0
+    build: .
+    command: ["mcp"]
+    stdin_open: true
+    environment:
+      MEMORIA_NAMESPACE: ${MEMORIA_NAMESPACE:-default}
+      MEMORIA_PRIVACY: ${MEMORIA_PRIVACY:-redact}
+    volumes:
+      - memoria-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+volumes:
+  memoria-data:

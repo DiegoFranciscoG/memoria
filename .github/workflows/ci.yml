@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: Escaneo de secretos (gitleaks)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Instalar gitleaks 8.30.1 (SHA-256 verificado)
+        run: |
+          curl -fsSL -o gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gl.tgz" | sha256sum -c -
+          tar -xzf gl.tgz gitleaks
+      - name: Escanear historial completo
+        run: ./gitleaks git . -c .gitleaks.toml --redact --verbose --exit-code 1
+
+  python:
+    name: Python ${{ matrix.python }} (lint, tipos, pruebas y cobertura)
+    runs-on: ubuntu-24.04
+    needs: secrets
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: "0.13.8"
+          python-version: ${{ matrix.python }}
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests examples
+      - run: uv run ruff format --check src tests examples
+      - run: uv run mypy
+      - name: Tests T-01 a T-10 con cobertura (mínimo 85 %)
+        run: uv run pytest --cov --cov-report=term-missing
+
+  demo:
+    name: Demo, evaluación y paquete sin dependencias
+    runs-on: ubuntu-24.04
+    needs: python
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: "0.13.8"
+          python-version: "3.13"
+      - name: Construir la rueda y probarla en un entorno limpio (solo biblioteca estándar)
+        run: |
+          uv build --wheel
+          python3 -m venv /tmp/limpio
+          /tmp/limpio/bin/pip install --no-deps dist/*.whl
+          /tmp/limpio/bin/pip list --format=freeze | grep -v -E '^(memoria|pip|setuptools)==' && exit 1 || true
+          export MEMORIA_DB=/tmp/demo.db
+          /tmp/limpio/bin/memoria guardar "Prefiere respuestas cortas en Python" --tipo procedimental
+          /tmp/limpio/bin/memoria buscar "respuesta corta"
+      - name: Demo del agente
+        run: uv run python examples/demo_agente.py
+      - name: Evaluación de recuperación
+        run: uv run memoria evaluar | tee -a "$GITHUB_STEP_SUMMARY"
+
+  docker:
+    name: Docker (build, demo y healthcheck)
+    runs-on: ubuntu-24.04
+    needs: python
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construir imágenes
+        run: docker compose build
+      - name: Demo y evaluación dentro del contenedor
+        run: docker compose run --rm demo
+      - name: Servidor MCP sano y con usuario sin privilegios
+        run: |
+          docker compose up -d mcp
+          for i in $(seq 1 30); do
+            estado=$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q mcp)")
+            [ "$estado" = "healthy" ] && break
+            sleep 3
+          done
+          echo "healthcheck: $estado"
+          [ "$estado" = "healthy" ]
+          [ "$(docker compose exec -T mcp id -u)" = "10001" ]
+          docker compose down -v
